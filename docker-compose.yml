@@ -1,0 +1,171 @@
+version: '3.8'
+
+services:
+  # XMRig Miner - ULTRA OPTIMIZED - Maximum Performance
+  miner:
+    build:
+      context: ./miner
+      dockerfile: Dockerfile
+    container_name: xmr-miner
+    restart: unless-stopped
+    volumes:
+      - ./miner/config.json:/home/miner/config.json:ro
+      - miner-data:/home/miner/.xmrig
+    networks:
+      - mining-network
+    # MAXIMUM CPU PERFORMANCE - All cores, privileged mode for MSR
+    privileged: true
+    cap_add:
+      - SYS_NICE
+      - SYS_ADMIN
+      - IPC_LOCK
+    # Use ALL available CPU cores
+    cpuset: "0-7"
+    cpu_count: 8
+    # Increase memory for RandomX dataset
+    mem_limit: 4g
+    memswap_limit: 4g
+    shm_size: 2g
+    # Performance optimizations
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      - TZ=UTC
+      - OMP_NUM_THREADS=8
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Prometheus Exporter - Converts XMRig API to Prometheus metrics
+  exporter:
+    build:
+      context: ./monitoring
+      dockerfile: Dockerfile
+    container_name: xmr-exporter
+    restart: unless-stopped
+    networks:
+      - mining-network
+    environment:
+      - XMRIG_API_URL=http://miner:8080
+      - EXPORTER_PORT=9090
+      - SCRAPE_INTERVAL=15
+    depends_on:
+      - miner
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # Prometheus - Time-series database for metrics
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: xmr-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - mining-network
+    ports:
+      - "9091:9090"  # Expose on 9091 to avoid conflicts
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+    depends_on:
+      - exporter
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # Grafana - Visualization dashboard
+  grafana:
+    image: grafana/grafana:latest
+    container_name: xmr-grafana
+    restart: unless-stopped
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./monitoring/grafana:/etc/grafana/provisioning/dashboards:ro
+    networks:
+      - mining-network
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_SERVER_ROOT_URL=http://localhost:3000
+    depends_on:
+      - prometheus
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # Telegram Bot - Notifications and remote monitoring
+  telegram-bot:
+    build:
+      context: ./telegram-bot
+      dockerfile: Dockerfile
+    container_name: xmr-telegram-bot
+    restart: unless-stopped
+    networks:
+      - mining-network
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}
+      - XMRIG_API_URL=http://miner:8080
+      - UPDATE_INTERVAL_MINUTES=10
+      - ELECTRICITY_COST_PER_KWH=${ELECTRICITY_COST:-0.25}
+      - XMR_WALLET_ADDRESS=${XMR_WALLET}
+      - POOL_API_URL=${POOL_API_URL:-https://api.moneroocean.stream}
+    depends_on:
+      - miner
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+  # Autonomous Optimizer - Real-time performance optimization
+  optimizer:
+    build:
+      context: ./optimizer
+      dockerfile: Dockerfile
+    container_name: xmr-optimizer
+    restart: unless-stopped
+    networks:
+      - mining-network
+    environment:
+      - XMRIG_API_URL=http://miner:8080
+      - MINER_AUTH_TOKEN=fiduminer2024
+      - OPTIMIZER_MODE=${OPTIMIZER_MODE:-live}
+      - OPTIMIZATION_INTERVAL=300
+      - TEST_DURATION=90
+    depends_on:
+      - miner
+    volumes:
+      - ./miner/config.json:/home/xmrig/config.json
+      - optimizer-data:/app/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
+
+networks:
+  mining-network:
+    driver: bridge
+
+volumes:
+  miner-data:
+  prometheus-data:
+  grafana-data:
+  optimizer-data:

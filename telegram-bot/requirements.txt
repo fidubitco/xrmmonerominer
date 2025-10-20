@@ -1,0 +1,11 @@
+# Telegram Bot
+python-telegram-bot==20.7
+
+# HTTP Requests
+requests==2.31.0
+
+# System Monitoring
+psutil==5.9.6
+
+# Utilities
+python-dotenv==1.0.0

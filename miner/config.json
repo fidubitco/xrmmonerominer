@@ -1,0 +1,118 @@
+{
+    "autosave": true,
+    "donate-level": 1,
+    "cpu": {
+        "enabled": true,
+        "huge-pages": true,
+        "huge-pages-jit": true,
+        "hw-aes": true,
+        "priority": 5,
+        "memory-pool": true,
+        "yield": false,
+        "max-threads-hint": 100,
+        "asm": true,
+        "argon2-impl": "avx2",
+        "astrobwt-max-size": 550,
+        "astrobwt-avx2": true,
+        "cn/0": false,
+        "cn-lite/0": false,
+        "kawpow": false,
+        "rx/arq": "rx/wow",
+        "rx/keva": "rx/wow",
+        "threads": 8
+    },
+    "opencl": {
+        "enabled": false
+    },
+    "cuda": {
+        "enabled": false
+    },
+    "pools": [
+        {
+            "algo": null,
+            "coin": null,
+            "url": "gulf.moneroocean.stream:10128",
+            "user": "44LLbef2vqwRYMvYFwwP1VHuCzUmXzwqg2pxMWJReDZpQdkRd42cKeFYuWNRGDS7d3KzJChCk1Nz5hGLyUTBhFnRBWj1aDy",
+            "pass": "fiduminer-ultra~8000",
+            "rig-id": "fiduminer-ultra-optimized",
+            "keepalive": true,
+            "enabled": true,
+            "tls": true,
+            "tls-fingerprint": null,
+            "daemon": false,
+            "socks5": null,
+            "self-select": null,
+            "submit-to-origin": false
+        },
+        {
+            "algo": null,
+            "coin": null,
+            "url": "pool.minexmr.com:4444",
+            "user": "44LLbef2vqwRYMvYFwwP1VHuCzUmXzwqg2pxMWJReDZpQdkRd42cKeFYuWNRGDS7d3KzJChCk1Nz5hGLyUTBhFnRBWj1aDy",
+            "pass": "fiduminer-ultra",
+            "rig-id": "fiduminer-minexmr",
+            "keepalive": true,
+            "enabled": true,
+            "tls": true,
+            "daemon": false
+        },
+        {
+            "algo": "rx/0",
+            "coin": "monero",
+            "url": "pool.supportxmr.com:443",
+            "user": "44LLbef2vqwRYMvYFwwP1VHuCzUmXzwqg2pxMWJReDZpQdkRd42cKeFYuWNRGDS7d3KzJChCk1Nz5hGLyUTBhFnRBWj1aDy",
+            "pass": "fiduminer-backup",
+            "rig-id": "fiduminer-backup",
+            "keepalive": true,
+            "enabled": true,
+            "tls": true,
+            "daemon": false
+        },
+        {
+            "algo": null,
+            "coin": null,
+            "url": "xmr.pool.mine2gether.com:4444",
+            "user": "44LLbef2vqwRYMvYFwwP1VHuCzUmXzwqg2pxMWJReDZpQdkRd42cKeFYuWNRGDS7d3KzJChCk1Nz5hGLyUTBhFnRBWj1aDy",
+            "pass": "fiduminer",
+            "rig-id": "fiduminer-m2g",
+            "keepalive": true,
+            "enabled": true,
+            "tls": true,
+            "daemon": false
+        }
+    ],
+    "api": {
+        "id": null,
+        "worker-id": "fiduminer-ultra"
+    },
+    "http": {
+        "enabled": true,
+        "host": "0.0.0.0",
+        "port": 8080,
+        "access-token": "fiduminer2024",
+        "restricted": false
+    },
+    "log-file": null,
+    "health-print-time": 120,
+    "dmi": false,
+    "pause-on-battery": false,
+    "pause-on-active": false,
+    "randomx": {
+        "init": 8,
+        "init-avx2": 8,
+        "mode": "fast",
+        "1gb-pages": false,
+        "rdmsr": false,
+        "wrmsr": false,
+        "cache_qos": false,
+        "numa": true,
+        "scratchpad_prefetch_mode": 3
+    },
+    "verbose": 0,
+    "watch": false,
+    "rebench-algo": false,
+    "bench-algo-time": 30,
+    "algo-perf": {},
+    "user-agent": null,
+    "title": true
+}

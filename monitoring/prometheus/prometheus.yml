@@ -1,0 +1,16 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'xmr-mining-monitor'
+
+scrape_configs:
+  - job_name: 'xmrig'
+    static_configs:
+      - targets: ['miner:8080']
+        labels:
+          instance: 'xmr-miner-pro'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']

@@ -1,0 +1,137 @@
+{
+  "dashboard": {
+    "title": "XMR Mining Dashboard",
+    "tags": ["mining", "xmr", "monero"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "id": 1,
+        "title": "Current Hashrate",
+        "type": "stat",
+        "gridPos": {"h": 8, "w": 8, "x": 0, "y": 0},
+        "targets": [
+          {
+            "expr": "xmrig_hashrate_current",
+            "legendFormat": "Current H/s"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "H/s",
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "red"},
+                {"value": 100, "color": "yellow"},
+                {"value": 500, "color": "green"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 2,
+        "title": "Hashrate Over Time",
+        "type": "graph",
+        "gridPos": {"h": 8, "w": 16, "x": 8, "y": 0},
+        "targets": [
+          {
+            "expr": "xmrig_hashrate_current",
+            "legendFormat": "Current"
+          },
+          {
+            "expr": "xmrig_hashrate_1m",
+            "legendFormat": "1m avg"
+          },
+          {
+            "expr": "xmrig_hashrate_15m",
+            "legendFormat": "15m avg"
+          }
+        ],
+        "yaxes": [
+          {
+            "format": "H/s",
+            "label": "Hashrate"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Accepted Shares",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 0, "y": 8},
+        "targets": [
+          {
+            "expr": "xmrig_shares_accepted_total",
+            "legendFormat": "Accepted"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "steps": [{"value": 0, "color": "green"}]
+            }
+          }
+        }
+      },
+      {
+        "id": 4,
+        "title": "Rejected Shares",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 8},
+        "targets": [
+          {
+            "expr": "xmrig_shares_rejected_total",
+            "legendFormat": "Rejected"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {"mode": "thresholds"},
+            "thresholds": {
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 1, "color": "red"}
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": 5,
+        "title": "Uptime",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 8},
+        "targets": [
+          {
+            "expr": "xmrig_uptime_seconds",
+            "legendFormat": "Uptime"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "title": "CPU Threads",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 8},
+        "targets": [
+          {
+            "expr": "xmrig_cpu_threads",
+            "legendFormat": "Threads"
+          }
+        ]
+      }
+    ],
+    "refresh": "10s",
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    }
+  }
+}
